@@ -1,0 +1,8 @@
+node_modules/
+*.zip
+.DS_Store
+
+# Chiave di firma: mai nel repository (sta nei segreti di GitHub)
+*.keystore
+*.jks
+keystore.properties

@@ -1,0 +1,86 @@
+METEO+  —  v1.6 (8) · 20.12.26k
+App meteo per Android con widget per la schermata home
+==========================================================
+
+CONTENUTO
+  www/index.html        l'app (unico file, come le altre tue app)
+  www/capacitor.js      collegamento app <-> Android (serve ai widget)
+  android/              progetto Android Studio già pronto
+  package.json          dipendenze Capacitor 9
+  capacitor.config.json nome app e id (it.meteoplus.app)
+
+COSA SERVE SUL PC (Windows)
+  - Node.js 24 o più recente (Capacitor 9 lo richiede): https://nodejs.org
+  - Android Studio aggiornato (con Android SDK)
+
+COME COMPILARE
+  1. Estrai lo zip, ad esempio in C:\Progetti\Meteo
+  2. Apri il Prompt dei comandi in quella cartella e scrivi:
+        npm install
+        npx cap sync android
+  3. Apri Android Studio:  npx cap open android
+     (oppure File > Open > cartella "android")
+  4. Aspetta che finisca la sincronizzazione Gradle (la prima volta scarica parecchio)
+  5. Build > Build App Bundle(s) / APK(s) > Build APK(s)
+     L'APK è in android\app\build\outputs\apk\debug\app-debug.apk
+
+  Se modifichi www/index.html, rifai:  npx cap sync android  e ricompila.
+
+I WIDGET
+  Tieni premuto sulla home > Widget > Meteo+. Sono in ordine dal più grande:
+    1 Grande  (4x3): meteo attuale, prossime 5 ore e prossimi 4 giorni
+    2 Medio   (4x2): meteo attuale, max/min, prossime 5 ore
+    3 Piccolo (2x1): icona, temperatura, località
+    4 Mini    (1x1): icona e temperatura
+  Sfondo dei widget (Impostazioni): Meteo, Semitrasparente o Trasparente.
+  Toccando un widget si apre l'app.
+  I widget mostrano la località aperta nell'app, con le stesse unità,
+  lo stesso fornitore meteo e lo sfondo dinamico.
+  Si aggiornano da soli ogni 30 minuti, e subito quando apri l'app.
+  Con "La mia posizione" usano l'ultima posizione nota del telefono;
+  se Android non la fornisce in background, usano quella dell'ultima
+  apertura dell'app.
+
+ANIMAZIONI METEO
+  Lo sfondo dell'app si anima in base al tempo: pioggia (più o meno fitta),
+  pioviggine, neve, grandine, temporale con lampi e fulmini, nuvole che
+  scorrono, nebbia, sole con raggi di giorno e stelle (con stelle cadenti)
+  di notte. Si disattivano in Impostazioni > Animazioni meteo.
+  Si fermano da sole quando l'app non è in primo piano, per non consumare batteria.
+
+ANIMAZIONE NEI WIDGET
+  Anche i widget si animano in base al meteo (pioggia, pioviggine, neve,
+  temporale con fulmine, sole con raggi, stelle, nuvole, nebbia).
+  Impostazioni > Animazione nei widget: Sì/No e durata (5 s, 10 s, 30 s,
+  1 min, 5 min, Sempre). Parte quando torni alla home dall'app, quando
+  aggiungi un widget e a ogni aggiornamento del meteo (ogni 30 min).
+  A schermo spento si ferma da sola.
+
+FORNITORE METEO
+  Impostazioni > Fornitore meteo. Tutti gratuiti e senza chiave (tramite Open-Meteo):
+  Automatico, ItaliaMeteo ARPAE, ECMWF, DWD ICON, MeteoSvizzera, Météo-France,
+  UK Met Office, MET Norway, NOAA GFS, GEM Canada, JMA.
+  Se un fornitore non copre la tua zona, l'app passa da sola su "Automatico"
+  e te lo dice. ItaliaMeteo ARPAE fa previsioni di soli 2-3 giorni: è normale
+  vedere meno giorni nell'elenco.
+
+FIRMA (CHIAVE FISSA)
+  L'APK è sempre firmato con la stessa chiave, così ogni versione si installa
+  sopra la precedente senza perdere dati. La chiave NON è nel repository:
+  sta nei segreti di GitHub (Settings > Secrets and variables > Actions):
+    KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+  Per compilare sul PC con la stessa firma, crea android/keystore.properties:
+    storeFile=C:/percorso/meteoplus.keystore
+    storePassword=...
+    keyAlias=meteoplus
+    keyPassword=...
+  (il file è escluso da git). Conserva una copia della chiave in un posto
+  sicuro: se la perdi, per aggiornare l'app dovrai disinstallarla.
+
+PERMESSI
+  Internet e posizione (approssimativa/precisa). Al primo avvio l'app chiede
+  il permesso della posizione.
+
+ICONA
+  Icona 3D (sole dietro una nuvola) già inserita in tutte le dimensioni,
+  anche come icona adattiva per Android 8+.

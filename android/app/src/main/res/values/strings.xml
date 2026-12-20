@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Meteo+</string>
+    <string name="title_activity_main">Meteo+</string>
+    <string name="package_name">it.meteoplus.app</string>
+    <string name="custom_url_scheme">it.meteoplus.app</string>
+    <string name="w_small_desc">Temperatura e cielo, in piccolo</string>
+    <string name="w_medium_desc">Meteo attuale e prossime ore</string>
+    <string name="w_large_desc">Meteo attuale, prossime ore e prossimi giorni</string>
+    <string name="w_small_label">Meteo+ · 3 Piccolo 2×1</string>
+    <string name="w_medium_label">Meteo+ · 2 Medio 4×2</string>
+    <string name="w_large_label">Meteo+ · 1 Grande 4×3</string>
+    <string name="w_tiny_desc">Icona e temperatura, in un solo riquadro</string>
+    <string name="w_tiny_label">Meteo+ · 4 Mini 1×1</string>
+</resources>

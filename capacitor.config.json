@@ -1,0 +1,6 @@
+{
+  "appId": "it.meteoplus.app",
+  "appName": "Meteo+",
+  "webDir": "www",
+  "android": { "backgroundColor": "#12161c" }
+}
