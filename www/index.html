@@ -113,6 +113,13 @@ main.fade{opacity:.35}
 .mod.on i{border-color:#4c9bff;background:radial-gradient(#4c9bff 45%,transparent 50%)}
 .mod b{display:block;font-size:15px;font-weight:600}
 .mod span{font-size:12px;color:#8d98a8}
+.cust{margin-top:12px;padding:12px;border-radius:14px;background:#0f141b}
+.cust label{display:block;font-size:12px;color:#8d98a8;margin:8px 0 5px}
+.cust label:first-child{margin-top:0}
+.cust input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2a3442;background:#1d2530;color:#fff;font-size:15px;outline:none;user-select:text;-webkit-user-select:text}
+.cust input:focus{border-color:#4c9bff}
+.cust button{margin:12px 0 8px;width:100%;padding:12px;border-radius:12px;background:#4c9bff;color:#fff;font-weight:600;font-size:15px}
+.cust .info{margin-top:4px}
 .info{font-size:13px;color:#8d98a8;line-height:1.7}
 .info a{color:#7fb6ff}
 #toast{position:fixed;left:50%;bottom:calc(var(--sb) + 24px);transform:translate(-50%,120px);background:rgba(20,24,30,.92);padding:12px 18px;border-radius:14px;font-size:14px;z-index:20;transition:transform .3s;max-width:88%;text-align:center}
@@ -177,7 +184,7 @@ main.fade{opacity:.35}
 <div id="toast"></div>
 
 <script>
-const VER = 'v1.6 (8) · 20.12.26k';
+const VER = 'v1.7 (9) · 01.01.27k';
 
 /* ---------- Collegamento ai widget Android ---------- */
 const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
@@ -187,7 +194,7 @@ function syncWidget(o, loc) {
   try {
     WidgetBridge.sync({
       lat: loc.lat, lon: loc.lon, name: loc.name, gps: sel === 'gps',
-      t: S.t, w: S.w, dyn: S.dyn, model: S.model, wfx: S.wfx, wfxDur: S.wfxDur, wbg: S.wbg,
+      t: S.t, w: S.w, dyn: S.dyn, model: M(), wfx: S.wfx, wfxDur: S.wfxDur, wbg: S.wbg,
       data: o ? JSON.stringify(o.w) : '', ts: o ? o.t : 0
     }).catch(() => {});
   } catch (e) {}
@@ -199,7 +206,7 @@ const LS = {
 };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-let S = Object.assign({ t: 'c', w: 'kmh', dyn: true, fx: true, wfx: true, wfxDur: 10, wbg: 'meteo', gps: true, model: 'best_match' }, LS.get('m_set', {}));
+let S = Object.assign({ t: 'c', w: 'kmh', dyn: true, fx: true, wfx: true, wfxDur: 10, wbg: 'meteo', gps: true, model: 'best_match', customModel: '', customName: '' }, LS.get('m_set', {}));
 
 /* ---------- Fornitori meteo (modelli Open-Meteo, gratuiti e senza chiave) ---------- */
 const MODELS = [
@@ -213,9 +220,16 @@ const MODELS = [
   ['metno_seamless', 'MET Norway', 'Nord Europa (altrove usa ECMWF)'],
   ['gfs_seamless', 'NOAA GFS', 'Stati Uniti · globale, fino a 16 giorni'],
   ['gem_seamless', 'GEM Canada', 'Canada · globale'],
-  ['jma_seamless', 'JMA Giappone', 'Giappone · globale']
+  ['jma_seamless', 'JMA Giappone', 'Giappone · globale'],
+  ['custom', 'Personalizzato', 'Scrivi tu il codice di un modello Open-Meteo']
 ];
-const modelName = id => (MODELS.find(m => m[0] === id) || MODELS[0])[1];
+/* Modello effettivamente usato (per «Personalizzato» è il codice scritto dall'utente) */
+const M = () => S.model === 'custom' ? (S.customModel || 'best_match') : S.model;
+const modelName = id => {
+  if (id === 'custom') return S.customName || S.customModel || 'Personalizzato';
+  const m = MODELS.find(x => x[0] === id);
+  return m ? m[1] : id;
+};
 /* Toglie l'eventuale suffisso del modello dai nomi dei campi (es. temperature_2m_ecmwf_ifs025) */
 function normalize(w, model) {
   if (!w || !model || model === 'best_match') return w;
@@ -492,7 +506,7 @@ const wUrl = (l, m) => 'https://api.open-meteo.com/v1/forecast?latitude=' + l.la
   '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,precipitation_sum,uv_index_max,wind_speed_10m_max,wind_direction_10m_dominant' +
   '&timezone=auto&forecast_days=8';
 const aUrl = l => 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + l.lat + '&longitude=' + l.lon + '&current=european_aqi,pm10,pm2_5&timezone=auto';
-const cKey = l => 'm_c_' + l.lat.toFixed(2) + '_' + l.lon.toFixed(2) + '_' + S.model;
+const cKey = l => 'm_c_' + l.lat.toFixed(2) + '_' + l.lon.toFixed(2) + '_' + M();
 
 /* ---------- Località ---------- */
 function locations() { const L = []; if (S.gps) L.push('gps'); cities.forEach((c, i) => L.push(i)); return L; }
@@ -549,10 +563,10 @@ async function load(force = false) {
     const aP = fetchJ(aUrl(loc)).catch(() => null);
     let w;
     try {
-      w = normalize(await fetchJ(wUrl(loc, S.model)), S.model);
+      w = normalize(await fetchJ(wUrl(loc, M())), M());
       if (!w.current || !ok(w.current.temperature_2m)) throw new Error('dati incompleti');
     } catch (err) {
-      if (S.model === 'best_match') throw err;
+      if (M() === 'best_match') throw err;
       w = await fetchJ(wUrl(loc, 'best_match'));
       w._fallback = true;
       if (my === reqId) toast(modelName(S.model) + ' non disponibile qui: uso Automatico');
@@ -746,10 +760,18 @@ function renderSettings() {
   $('setBody').innerHTML = `
     <div class="set"><div class="t">Fornitore meteo</div>
       <div class="ddh ${modOpen ? 'open' : ''}" id="ddh" onclick="toggleMod()">
-        <div class="n"><b>${modelName(S.model)}</b><span>${(MODELS.find(m => m[0] === S.model) || MODELS[0])[2]}</span></div>
+        <div class="n"><b>${esc(modelName(S.model))}</b><span>${S.model === 'custom' ? (S.customModel ? 'Personalizzato · codice ' + esc(S.customModel) : 'Personalizzato · inserisci il codice qui sotto') : (MODELS.find(m => m[0] === S.model) || MODELS[0])[2]}</span></div>
         <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
       <div class="ddl ${modOpen ? 'open' : ''}" id="ddl">
-      ${MODELS.map(([id, n, dsc]) => `<div class="mod ${S.model === id ? 'on' : ''}" onclick="setOpt('model','${id}')"><i></i><div><b>${n}</b><span>${dsc}</span></div></div>`).join('')}</div></div>
+      ${MODELS.map(([id, n, dsc]) => `<div class="mod ${S.model === id ? 'on' : ''}" onclick="setOpt('model','${id}')"><i></i><div><b>${n}</b><span>${dsc}</span></div></div>`).join('')}</div>
+      ${S.model === 'custom' ? `<div class="cust">
+        <label>Codice del modello</label>
+        <input id="cmCode" type="text" placeholder="es. icon_d2, arome_france_hd, knmi_seamless" value="${esc(S.customModel)}" autocapitalize="off" autocomplete="off" spellcheck="false">
+        <label>Nome da mostrare (facoltativo)</label>
+        <input id="cmName" type="text" placeholder="es. DWD ICON-D2" value="${esc(S.customName)}" autocomplete="off">
+        <button onclick="applyCustom()">Applica</button>
+        <div class="info">Trovi i codici nell’elenco «Weather models» di <a href="https://open-meteo.com/en/docs" target="_blank">open-meteo.com/en/docs</a>. Se il codice non è valido o non copre la tua zona, l’app usa Automatico e te lo segnala.</div>
+      </div>` : ''}</div>
     <div class="set"><div class="t">Temperatura</div>${seg('t', [['c', '°C Celsius'], ['f', '°F Fahrenheit']])}</div>
     <div class="set"><div class="t">Velocità del vento</div>${seg('w', [['kmh', 'km/h'], ['ms', 'm/s'], ['kn', 'nodi']])}</div>
     <div class="set"><div class="t">Sfondo dinamico</div>${seg('dyn', [[true, 'Sì, segue il meteo'], [false, 'No, scuro']])}</div>
@@ -766,6 +788,15 @@ function renderSettings() {
       Nessuna pubblicità, nessun account.<br>Widget: tieni premuto sulla schermata home → Widget → Meteo+. Mostrano la località aperta nell’app.</div>`;
 }
 let modOpen = false;
+function applyCustom() {
+  const code = ($('cmCode').value || '').trim().toLowerCase();
+  if (!/^[a-z0-9_]{2,60}$/.test(code)) { toast('Codice non valido: usa solo lettere, numeri e _'); return; }
+  S.customModel = code;
+  S.customName = ($('cmName').value || '').trim().slice(0, 40);
+  LS.set('m_set', S); renderSettings();
+  cur = null; load();
+  toast('Fornitore: ' + modelName('custom'));
+}
 function toggleMod() {
   modOpen = !modOpen;
   $('ddh').classList.toggle('open', modOpen);
@@ -774,6 +805,7 @@ function toggleMod() {
 function setOpt(k, v) {
   if (k === 'model') modOpen = false;
   S[k] = v; LS.set('m_set', S); renderSettings(); renderDots();
+  if (k === 'model' && v === 'custom' && !S.customModel) { toast('Scrivi il codice del modello e premi Applica'); setTimeout(() => $('cmCode') && $('cmCode').focus(), 350); return; }
   if (k === 'gps' || k === 'model') { cur = null; load(); if (k === 'model') toast('Fornitore: ' + modelName(v)); } else if (cur) { render(cur.o, cur.loc, cur.offline); syncWidget(cur.o, cur.loc); }
 }
 

@@ -25,7 +25,7 @@ I dati arrivano da [Open-Meteo](https://open-meteo.com): sono gratuiti e non ser
 - 📊 **Dettagli**: temperatura percepita, umidità e punto di rugiada, vento e raffiche, indice UV, pioggia di oggi, pressione, visibilità, qualità dell'aria, alba e tramonto con la durata del giorno.
 - 🌧️ **Animazioni meteo**: pioggia, pioviggine, neve, grandine, temporale con lampi e fulmini, nuvole che scorrono, nebbia, sole con raggi e stelle (anche cadenti) di notte. Si fermano da sole quando l'app non è in primo piano.
 - 📍 **Località**: posizione GPS e tutte le città che vuoi, con la ricerca. Scorri a destra e a sinistra per passare dall'una all'altra.
-- 🌍 **11 fornitori meteo** in un menu a scomparsa: Automatico, ItaliaMeteo ARPAE, ECMWF, DWD ICON, MeteoSvizzera, Météo-France, UK Met Office, MET Norway, NOAA GFS, GEM, JMA. Se un fornitore non copre la tua zona, l'app passa da sola su Automatico.
+- 🌍 **11 fornitori meteo** in un menu a scomparsa: Automatico, ItaliaMeteo ARPAE, ECMWF, DWD ICON, MeteoSvizzera, Météo-France, UK Met Office, MET Norway, NOAA GFS, GEM, JMA. Se un fornitore non copre la tua zona, l'app passa da sola su Automatico. Con **Personalizzato** puoi inserire a mano il codice di qualsiasi modello Open-Meteo (es. `icon_d2`).
 - ⚙️ **Impostazioni**: °C o °F; vento in km/h, m/s o nodi; sfondo dinamico; animazioni attivabili.
 - 📴 **Funziona offline** con gli ultimi dati scaricati.
 
@@ -97,7 +97,7 @@ Data comes from [Open-Meteo](https://open-meteo.com): it is free and no API key 
 - 📊 **Details**: feels-like temperature, humidity and dew point, wind and gusts, UV index, today's rain, pressure, visibility, air quality, sunrise and sunset with day length.
 - 🌧️ **Weather animations**: rain, drizzle, snow, hail, thunderstorms with flashes and lightning bolts, drifting clouds, fog, sun rays by day and twinkling (and shooting) stars by night. They pause automatically when the app is not in the foreground.
 - 📍 **Locations**: GPS position and as many cities as you like, with search. Swipe left and right to switch between them.
-- 🌍 **11 weather providers** in a drop-down menu: Auto, ItaliaMeteo ARPAE, ECMWF, DWD ICON, MeteoSwiss, Météo-France, UK Met Office, MET Norway, NOAA GFS, GEM, JMA. If a provider doesn't cover your area, the app falls back to Auto on its own.
+- 🌍 **11 weather providers** in a drop-down menu: Auto, ItaliaMeteo ARPAE, ECMWF, DWD ICON, MeteoSwiss, Météo-France, UK Met Office, MET Norway, NOAA GFS, GEM, JMA. If a provider doesn't cover your area, the app falls back to Auto on its own. With **Custom** you can type the code of any Open-Meteo model (e.g. `icon_d2`).
 - ⚙️ **Settings**: °C or °F; wind in km/h, m/s or knots; dynamic background; animations on or off.
 - 📴 **Works offline** with the last downloaded data.
 

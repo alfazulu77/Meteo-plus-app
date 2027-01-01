@@ -1,4 +1,4 @@
-METEO+  —  v1.6 (8) · 20.12.26k
+METEO+  —  v1.7 (9) · 01.01.27k
 App meteo per Android con widget per la schermata home
 ==========================================================
 
@@ -60,6 +60,9 @@ FORNITORE METEO
   Impostazioni > Fornitore meteo. Tutti gratuiti e senza chiave (tramite Open-Meteo):
   Automatico, ItaliaMeteo ARPAE, ECMWF, DWD ICON, MeteoSvizzera, Météo-France,
   UK Met Office, MET Norway, NOAA GFS, GEM Canada, JMA.
+  Con «Personalizzato» puoi scrivere tu il codice di qualsiasi modello
+  Open-Meteo (es. icon_d2, arome_france_hd, knmi_seamless) e un nome a scelta.
+  Elenco dei codici: https://open-meteo.com/en/docs ("Weather models").
   Se un fornitore non copre la tua zona, l'app passa da sola su "Automatico"
   e te lo dice. ItaliaMeteo ARPAE fa previsioni di soli 2-3 giorni: è normale
   vedere meno giorni nell'elenco.
